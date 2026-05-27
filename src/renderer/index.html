@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locally</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="./assets/logo.png" alt="Locally logo">
+          <div>
+            <strong>Locally</strong>
+            <span>Local stack</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <span class="nav-icon"></span>
+            Dashboard
+          </button>
+          <button class="nav-item" data-view="settings" type="button">
+            <span class="nav-icon"></span>
+            Settings
+          </button>
+          <button class="nav-item" data-view="logs" type="button">
+            <span class="nav-icon"></span>
+            Logs
+          </button>
+        </nav>
+
+        <button id="stopAllButton" class="button danger sidebar-action" type="button">Stop all</button>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local development stack</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view active">
+          <section class="grid">
+            <article class="panel service-panel">
+              <div class="service-header">
+                <div>
+                  <p class="label">Web server</p>
+                  <h2>PHP / HTML</h2>
+                </div>
+                <span id="phpStatus" class="status">Stopped</span>
+              </div>
+              <p class="meta" id="phpUrl">http://127.0.0.1:8080</p>
+              <div class="actions">
+                <button id="phpToggleButton" class="button primary" type="button">Start</button>
+                <button id="openPhpButton" class="button secondary" type="button">Open</button>
+              </div>
+            </article>
+
+            <article class="panel service-panel">
+              <div class="service-header">
+                <div>
+                  <p class="label">Database</p>
+                  <h2>MariaDB / MySQL</h2>
+                </div>
+                <span id="mysqlStatus" class="status">Stopped</span>
+              </div>
+              <p class="meta" id="mysqlUrl">127.0.0.1:3306</p>
+              <div class="actions">
+                <button id="mysqlToggleButton" class="button primary" type="button">Start</button>
+              </div>
+            </article>
+
+            <article class="panel service-panel">
+              <div class="service-header">
+                <div>
+                  <p class="label">Admin</p>
+                  <h2>phpMyAdmin</h2>
+                </div>
+                <span id="phpMyAdminStatus" class="status">Stopped</span>
+              </div>
+              <p class="meta" id="phpMyAdminUrl">http://127.0.0.1:8081</p>
+              <div class="actions">
+                <button id="phpMyAdminToggleButton" class="button primary" type="button">Start</button>
+                <button id="openPhpMyAdminButton" class="button secondary" type="button">Open</button>
+              </div>
+            </article>
+          </section>
+
+          <article class="panel log-panel compact-log">
+            <div class="section-title">
+              <p class="label">Alerts</p>
+              <h2>Latest activity</h2>
+            </div>
+            <div id="dashboardLogList" class="log-list"></div>
+          </article>
+        </section>
+
+        <section id="settingsView" class="view">
+          <article class="panel">
+            <div class="section-title">
+              <p class="label">Settings</p>
+              <h2>Ports and folders</h2>
+            </div>
+
+            <form id="settingsForm" class="form">
+              <label>
+                PHP port
+                <input id="phpPort" type="number" min="1" max="65535" required>
+              </label>
+
+              <label>
+                phpMyAdmin port
+                <input id="phpMyAdminPort" type="number" min="1" max="65535" required>
+              </label>
+
+              <label>
+                MySQL port
+                <input id="mysqlPort" type="number" min="1" max="65535" required>
+              </label>
+
+              <label class="wide">
+                Web root
+                <div class="input-row">
+                  <input id="webRoot" type="text" required>
+                  <button id="chooseWebRootButton" type="button" class="button secondary">Choose</button>
+                </div>
+              </label>
+
+              <label class="wide">
+                MySQL root password
+                <input id="mysqlRootPassword" type="password" placeholder="Optional">
+              </label>
+
+              <div class="wide form-actions">
+                <button type="submit" class="button primary">Save settings</button>
+                <button id="applyPasswordButton" type="button" class="button secondary">Apply root password</button>
+              </div>
+            </form>
+          </article>
+        </section>
+
+        <section id="logsView" class="view">
+          <article class="panel log-panel">
+            <div class="section-title with-action">
+              <div>
+                <p class="label">Logs</p>
+                <h2>System alerts</h2>
+              </div>
+              <button id="clearLogsButton" class="button secondary" type="button">Clear</button>
+            </div>
+            <div id="logList" class="log-list full"></div>
+          </article>
+        </section>
+
+        <aside id="toast" class="toast" aria-live="polite"></aside>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

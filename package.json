@@ -1,0 +1,67 @@
+{
+  "name": "locally",
+  "version": "0.1.0",
+  "description": "A Windows desktop control panel for local PHP, MariaDB, and phpMyAdmin development.",
+  "main": "src/main/main.js",
+  "author": "Locally",
+  "publisherName": "Locally",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "postinstall": "bun node_modules/electron/install.js",
+    "start": "bun node_modules/electron/cli.js .",
+    "pack": "bun scripts/run-electron-builder.js --dir",
+    "dist": "bun scripts/run-electron-builder.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "trustedDependencies": [
+    "electron"
+  ],
+  "build": {
+    "appId": "dev.locally.desktop",
+    "productName": "Locally",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "www",
+        "to": "www",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "uninstallDisplayName": "Locally",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    }
+  }
+}
